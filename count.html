@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Countdown</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .countdown-box {
+      text-align: center;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+    }
+    h2 {
+      margin-bottom: 15px;
+      color: #333;
+    }
+    #timer {
+      font-size: 22px;
+      font-weight: bold;
+      color: #007BFF;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="countdown-box">
+    <h2>Football Match – 11th Sept, 6 PM</h2>
+    <div id="timer">Loading...</div>
+  </div>
+
+  <script>
+    // Set event date and time
+    let eventDate = new Date("September 11, 2025 18:00:00").getTime();
+
+    // Update countdown every second
+    let timer = setInterval(function() {
+      let now = new Date().getTime();
+      let distance = eventDate - now;
+
+      // Time calculations
+      let days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      let hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      let minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      let seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      // Display result
+      document.getElementById("timer").innerHTML = 
+        `Match starts in ${days}d ${hours}h ${minutes}m ${seconds}s`;
+
+      // If event is over
+      if (distance < 0) {
+        clearInterval(timer);
+        document.getElementById("timer").innerHTML = "Match Started!";
+      }
+    }, 1000);
+  </script>
+
+</body>
+</html>
